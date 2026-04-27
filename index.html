@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#B87333',      /* Copper */
+                        secondary: '#D4A373',    /* Warm Beige */
+                        darkBg: '#1C1917',       /* Charcoal */
+                        cream: '#F5F5DC',        /* Cream */
+                        stoneCustom: '#44403C',  /* Dark Stone */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Utility Classes using @apply */
+        .btn-primary {
+            @apply px-6 py-2.5 bg-primary text-white font-medium rounded-lg shadow-md 
+                   hover:bg-opacity-90 hover:shadow-lg transition-all duration-300 
+                   focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+        }
+
+        .card-hover {
+            @apply bg-white dark:bg-stoneCustom rounded-xl shadow-sm border border-stone-200 
+                   dark:border-stone-700 overflow-hidden transition-all duration-300 
+                   hover:shadow-xl hover:-translate-y-1;
+        }
+
+        .section-title {
+            @apply text-2xl md:text-3xl font-bold text-stone-800 dark:text-cream mb-2 
+                   tracking-tight;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #57534e;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e;
+        }
+
+        /* Sidebar transition */
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="bg-cream dark:bg-darkBg text-stone-800 dark:text-stone-200 font-sans antialiased transition-colors duration-300">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm transition-opacity" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed top-0 left-0 z-50 h-full w-64 bg-white dark:bg-stoneCustom border-r border-stone-200 dark:border-stone-700 sidebar-transition -translate-x-full lg:translate-x-0 flex flex-col">
+        <!-- Logo -->
+        <div class="h-16 flex items-center px-6 border-b border-stone-100 dark:border-stone-700">
+            <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center mr-3">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <span class="text-xl font-bold text-stone-800 dark:text-cream tracking-tight">Aura</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+            <a href="#" class="flex items-center px-4 py-3 text-primary bg-primary/10 dark:bg-primary/20 rounded-lg font-medium">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                Home
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700 rounded-lg font-medium transition-colors">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                Analytics
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700 rounded-lg font-medium transition-colors">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                Projects
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700 rounded-lg font-medium transition-colors">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                Settings
+            </a>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="p-4 border-t border-stone-100 dark:border-stone-700">
+            <div class="flex items-center gap-3 px-2">
+                <!-- Circular initials avatar without image -->
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-sm border-2 border-primary/30">
+                    MM
+                </div>
+                <div>
+                    <p class="text-sm font-semibold text-stone-800 dark:text-cream">Marwa Mukhtar</p>
+                    <p class="text-xs text-stone-500 dark:text-stone-400">Admin</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="lg:ml-64 min-h-screen flex flex-col">
+
+        <!-- Header -->
+        <header class="sticky top-0 z-30 bg-cream/80 dark:bg-darkBg/80 backdrop-blur-md border-b border-stone-200 dark:border-stone-700">
+            <div class="flex items-center justify-between px-4 md:px-8 h-16">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <div>
+                        <h1 class="text-lg md:text-xl font-bold text-stone-800 dark:text-cream">Welcome back, Marwa</h1>
+                        <p class="text-xs md:text-sm text-stone-500 dark:text-stone-400 hidden sm:block">Here's what's happening with your projects today.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Dark Mode Toggle -->
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-stone-200 dark:bg-stone-700 text-stone-600 dark:text-cream hover:bg-stone-300 dark:hover:bg-stone-600 transition-colors" aria-label="Toggle Dark Mode">
+                        <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+                    <button class="btn-primary hidden sm:block">New Project</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Scrollable Area -->
+        <main class="flex-1 px-4 md:px-8 py-8 space-y-10">
+
+            <!-- Stats Cards -->
+            <section>
+                <h2 class="section-title">Overview</h2>
+                <p class="text-stone-500 dark:text-stone-400 mb-6 text-sm">Your key performance indicators at a glance.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Users -->
+                    <div class="card-hover p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
+                                <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                            </div>
+                            <span class="text-xs font-medium text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/30 px-2 py-1 rounded-full">+12.5%</span>
+                        </div>
+                        <h3 class="text-3xl font-bold text-stone-800 dark:text-cream mb-1">24,593</h3>
+                        <p class="text-sm text-stone-500 dark:text-stone-400">Total Users</p>
+                    </div>
+
+                    <!-- Revenue -->
+                    <div class="card-hover p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-primary/10 dark:bg-primary/20 rounded-lg">
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <span class="text-xs font-medium text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/30 px-2 py-1 rounded-full">+8.2%</span>
+                        </div>
+                        <h3 class="text-3xl font-bold text-stone-800 dark:text-cream mb-1">$84,320</h3>
+                        <p class="text-sm text-stone-500 dark:text-stone-400">Total Revenue</p>
+                    </div>
+
+                    <!-- Orders -->
+                    <div class="card-hover p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
+                                <svg class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                            </div>
+                            <span class="text-xs font-medium text-red-600 dark:text-red-400 bg-red-100 dark:bg-red-900/30 px-2 py-1 rounded-full">-2.1%</span>
+                        </div>
+                        <h3 class="text-3xl font-bold text-stone-800 dark:text-cream mb-1">1,429</h3>
+                        <p class="text-sm text-stone-500 dark:text-stone-400">New Orders</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feature Cards -->
+            <section>
+                <div class="flex items-end justify-between mb-6">
+                    <div>
+                        <h2 class="section-title">Services & Features</h2>
+                        <p class="text-stone-500 dark:text-stone-400 text-sm">Explore our core offerings and tools.</p>
+                    </div>
+                    <a href="#" class="text-primary hover:text-primary/80 text-sm font-medium hidden sm:block">View all →</a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Card 1: UI Design -->
+                    <article class="card-hover group">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=600&h=400&fit=crop&q=80" alt="UI Design workspace" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-stone-800 dark:text-cream mb-2">UI Design</h3>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4 line-clamp-2">Crafting intuitive interfaces and pixel-perfect experiences for web and mobile applications.</p>
+                            <a href="#" class="inline-flex items-center text-primary font-medium text-sm hover:underline">
+                                Explore
+                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Development -->
+                    <article class="card-hover group">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&h=400&fit=crop&q=80" alt="Development code screen" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-stone-800 dark:text-cream mb-2">Development</h3>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4 line-clamp-2">Robust frontend and backend engineering using modern frameworks and best practices.</p>
+                            <a href="#" class="inline-flex items-center text-primary font-medium text-sm hover:underline">
+                                View Code
+                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Analytics -->
+                    <article class="card-hover group">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop&q=80" alt="Analytics dashboard" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-stone-800 dark:text-cream mb-2">Analytics</h3>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4 line-clamp-2">Data-driven insights and visualization tools to track growth and user behavior.</p>
+                            <a href="#" class="inline-flex items-center text-primary font-medium text-sm hover:underline">
+                                Open Dashboard
+                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 4: Projects -->
+                    <article class="card-hover group">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?w=600&h=400&fit=crop&q=80" alt="Project management" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-stone-800 dark:text-cream mb-2">Projects</h3>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4 line-clamp-2">End-to-end project planning, agile workflows, and milestone tracking systems.</p>
+                            <a href="#" class="inline-flex items-center text-primary font-medium text-sm hover:underline">
+                                Manage
+                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 5: Team -->
+                    <article class="card-hover group">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop&q=80" alt="Creative team collaboration" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-stone-800 dark:text-cream mb-2">Team</h3>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4 line-clamp-2">Collaborative workspaces and communication tools for high-performing teams.</p>
+                            <a href="#" class="inline-flex items-center text-primary font-medium text-sm hover:underline">
+                                Meet the Team
+                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 6: Settings -->
+                    <article class="card-hover group">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop&q=80" alt="Settings and configuration" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-stone-800 dark:text-cream mb-2">Settings</h3>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4 line-clamp-2">Advanced configuration, security preferences, and system integrations.</p>
+                            <a href="#" class="inline-flex items-center text-primary font-medium text-sm hover:underline">
+                                Configure
+                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-stone-200 dark:border-stone-700 bg-white dark:bg-stoneCustom mt-auto">
+            <div class="px-4 md:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-stone-500 dark:text-stone-400"> Aura Dashboard. All rights reserved.</p>
+                <div class="flex gap-6 text-sm text-stone-500 dark:text-stone-400">
+                    <a href="#" class="hover:text-primary transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-primary transition-colors">Terms</a>
+                    <a href="#" class="hover:text-primary transition-colors">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Dark Mode Logic
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Initialize Theme
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+
+        // Mobile Sidebar Logic
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const isClosed = sidebar.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
